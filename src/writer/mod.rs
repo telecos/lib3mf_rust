@@ -22,7 +22,7 @@ use std::io::Write as IoWrite;
 /// Serializes a Model struct to 3MF-compliant XML.
 /// This generates the 3dmodel.model file content.
 pub fn write_model_xml<W: IoWrite>(model: &Model, writer: W) -> Result<()> {
-    let mut xml_writer = Writer::new_with_indent(writer, b' ', 2);
+    let mut xml_writer = Writer::new_with_indent(writer, ' ', 2);
 
     // Write XML declaration
     xml_writer
@@ -243,6 +243,7 @@ mod tests {
         write_model_xml(&model, &mut buffer).unwrap();
 
         let xml = String::from_utf8(buffer).unwrap();
+        assert!(xml.contains("\n  <metadata name=\"Title\">Test Model</metadata>"));
         assert!(xml.contains("<metadata name=\"Title\">Test Model</metadata>"));
         assert!(xml.contains("<metadata name=\"Designer\">lib3mf_rust</metadata>"));
     }

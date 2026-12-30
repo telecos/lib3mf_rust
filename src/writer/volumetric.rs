@@ -216,7 +216,7 @@ mod tests {
             .push(VolumetricProperty::new(0, "solid".to_string()));
 
         let mut buffer = Vec::new();
-        let mut writer = Writer::new_with_indent(&mut buffer, b' ', 2);
+        let mut writer = Writer::new_with_indent(&mut buffer, ' ', 2);
         write_volumetric_property_group(&mut writer, &group).unwrap();
 
         let xml = String::from_utf8(buffer).unwrap();
@@ -237,7 +237,7 @@ mod tests {
         vol_data.voxels = Some(grid);
 
         let mut buffer = Vec::new();
-        let mut writer = Writer::new_with_indent(&mut buffer, b' ', 2);
+        let mut writer = Writer::new_with_indent(&mut buffer, ' ', 2);
         write_volumetric_data(&mut writer, &vol_data).unwrap();
 
         let xml = String::from_utf8(buffer).unwrap();
@@ -258,7 +258,7 @@ mod tests {
         vol_data.implicit = Some(implicit);
 
         let mut buffer = Vec::new();
-        let mut writer = Writer::new_with_indent(&mut buffer, b' ', 2);
+        let mut writer = Writer::new_with_indent(&mut buffer, ' ', 2);
         write_volumetric_data(&mut writer, &vol_data).unwrap();
 
         let xml = String::from_utf8(buffer).unwrap();
